@@ -1,16 +1,14 @@
-import { writeFileSync, mkdirSync } from "node:fs";
+// A four-line pitch for a small game built to be replayed.
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// A four-line game pitch: name, hook, core loop, and why it replays.
-const entryParts = [
-  "Name: Last Light Shift\n",
-  "Hook: You keep a lighthouse whose beam saves ships by day, but at night something out there wears their lights back at you.\n",
-  "Core loop: Sweep the beam to identify ships, bend it with rotating prisms to guide real ones home, and douse it before the mimics copy your signal.\n",
-  "Why replay: Procedural storms and mimic captains learn your favourite patterns each run, while every dawn unlocks a new lens that rewrites the beam's physics.",
+const pitchLines = [
+  "Name: False Light",
+  "Hook: You are the lighthouse keeper on a reef where wreckers light fake beacons; in the first 30 seconds you swing your beam to a real ship and shutter a mimic before it lures her onto the rocks.",
+  "Core loop: Each night, sweep the beam, read bell codes and hull silhouettes to tell true lights from mimics, spend oil to flare, foghorn or shutter decoys, and guide a growing convoy home before dawn.",
+  "Why replay: Procedural reefs, weather and mimic tactics change every night, while salvaged lens parts permanently widen your beam, add filters and unlock new signals, so each run teaches a sharper eye.",
 ];
-const entry = entryParts.join("");
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const entryFile = join(outDir, "entry.txt");
-mkdirSync(outDir, { recursive: true });
-writeFileSync(entryFile, entry, "utf8");
+const pitchDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(pitchDir, { recursive: true });
+writeFileSync(join(pitchDir, "entry.txt"), pitchLines.join("\n"));
